@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibre watch</title>
+<meta name="claude:search" content="Landing page for Calibre, a fictional mechanical watch. A 3D watch shows the visitor's real time over the word TIME, comes apart into labelled layers on scroll, can be wound to see how long it runs, and swaps between three dials. Graphite, platinum and brass. Portfolio concept, luxury product site.">
+<meta name="description" content="Calibre, a hand-wound mechanical watch shown from the crystal down to the case.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HERO + EXPLODED VIEW: one pinned scene -->
+<div class="pin" id="top">
+  <header class="hero">
+    <div class="word" aria-hidden="true"><span>T</span><span>I</span><span>M</span><span>E</span></div>
+    <canvas class="watch" aria-hidden="true"></canvas>
+
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top">Calibre</a>
+      <ul id="menu">
+        <li><a href="#movement">Movement</a></li>
+        <li><a href="#winding">Winding</a></li>
+        <li><a href="#finishing">Finishing</a></li>
+        <li><a href="#dials">Dials</a></li>
+      </ul>
+      <a class="button" href="#visit">Book a viewing</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    </nav>
+
+    <h1 class="sr">Time. Calibre, a hand-wound mechanical watch</h1>
+    <div class="intro">
+      <p>A hand-wound watch with nothing electronic inside. It is already set to your time.</p>
+      <p class="now"><time>10:09:00</time></p>
+    </div>
+
+    <section class="reveal" id="movement" aria-label="Movement">
+      <h2>214 parts. One heartbeat.</h2>
+      <p>Take off the crystal and the whole watch is there to read, from the hands you see to the wheels that move them.</p>
+    </section>
+    <ul class="labels" aria-label="Layers of the watch">
+      <li>Sapphire crystal</li>
+      <li>Bezel</li>
+      <li>Blued steel hands</li>
+      <li>Sunburst dial</li>
+      <li>Gear train and balance</li>
+      <li>Main plate</li>
+      <li>Steel case</li>
+    </ul>
+  </header>
+</div>
+
+<main>
+
+<!-- WINDING -->
+<section class="winding" id="winding">
+  <div class="wrap">
+    <div class="winding__copy">
+      <h2>Wind it once. Forget it for three days.</h2>
+      <p>Thirty turns of the crown fill the mainspring. Drag the crown and see when the watch would stop if you left it on the table right now.</p>
+    </div>
+    <div class="winder">
+      <div class="winder__crown" aria-hidden="true"><b></b></div>
+      <div class="winder__out">
+        <p class="winder__hours"><output id="hours" for="turns">48</output> hours</p>
+        <p id="until">Runs until later this week</p>
+        <label for="turns">Turns of the crown: <span id="turnsOut">20</span> of 30</label>
+        <input id="turns" type="range" min="0" max="30" value="20">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINISHING -->
+<section class="finishing" id="finishing">
+  <div class="wrap">
+    <h2>Most of the work is where nobody looks.</h2>
+    <div class="finishing__grid">
+      <figure class="tall">
+        <div class="photo photo--stripes"><img src="images/bridge.jpg" alt="Macro view of a striped steel watch bridge with ruby jewels"></div>
+        <figcaption><strong>Striped bridges</strong> Each bridge is drawn under a turning wheel, one line at a time, so light runs across it like wind over water.</figcaption>
+      </figure>
+      <figure>
+        <div class="photo photo--perlage"><img src="images/plate.jpg" alt="Macro view of overlapping circular graining on a watch main plate"></div>
+        <figcaption><strong>Circular graining</strong> Overlapping circles cover the main plate, including the half hidden under the dial.</figcaption>
+      </figure>
+      <figure>
+        <div class="photo photo--blue"><img src="images/screw.jpg" alt="Macro view of a heat-blued steel screw in a polished setting"></div>
+        <figcaption><strong>Blued screws</strong> Steel turns this blue at about 300 °C. A few seconds more and the colour is gone.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- DIALS -->
+<section class="dials" id="dials">
+  <div class="wrap">
+    <div class="dials__view"><canvas id="dialView" width="1000" height="1000" role="img" aria-label="Calibre with a graphite dial"></canvas></div>
+    <div class="dials__copy">
+      <h2>One watch, three dials.</h2>
+      <fieldset>
+        <legend class="sr">Choose a dial</legend>
+        <label><input type="radio" name="dial" value="graphite" checked><i style="--c:#3b4247"></i>Graphite</label>
+        <label><input type="radio" name="dial" value="silver"><i style="--c:#d9dcda"></i>Silver</label>
+        <label><input type="radio" name="dial" value="blue"><i style="--c:#23418f"></i>Night blue</label>
+      </fieldset>
+      <dl>
+        <div><dt>Case</dt><dd>39 mm steel, 9.4 mm thick</dd></div>
+        <div><dt>Movement</dt><dd>Hand wound, 4 Hz</dd></div>
+        <div><dt>Power reserve</dt><dd>72 hours</dd></div>
+        <div><dt>Water resistance</dt><dd>50 m</dd></div>
+        <div><dt>Price</dt><dd>CHF 14,800</dd></div>
+      </dl>
+      <a class="button button--dark" href="#visit">Book a viewing</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="foot" id="visit">
+  <div class="photo photo--bench"><img src="images/bench.jpg" alt="Watchmaker's bench by a window at dusk"></div>
+  <div class="wrap">
+    <div class="foot__main">
+      <h2>Hear it tick in person.</h2>
+      <form class="visit">
+        <label for="email">Email</label>
+        <div><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Book a viewing</button></div>
+        <p role="status">We reply with three times to choose from.</p>
+      </form>
+    </div>
+    <div class="foot__end">
+      <a class="brand" href="#top">Calibre</a>
+      <ul>
+        <li><a href="#movement">Movement</a></li>
+        <li><a href="#winding">Winding</a></li>
+        <li><a href="#finishing">Finishing</a></li>
+        <li><a href="#dials">Dials</a></li>
+      </ul>
+      <p>A design concept. The watch, its figures and its price are fictional.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
